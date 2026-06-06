@@ -1,13 +1,13 @@
 <template>
   <u-card>
-    <nuxt-link :to="`/people/${politician.id}`">
-      <nuxt-img src="/images/img1.jpg" class="rounded-lg" />
+    <nuxt-link :to="`/people/${politician.id}`" class="block overflow-hidden rounded-lg">
+      <nuxt-img src="/images/img1.jpg" class="hover:scale-125 transition-all duration-100 ease-in-out" />
     </nuxt-link>
 
     <div class="my-3">
       <nuxt-link :to="`/people/${politician.id}`">
-        <h2 class="text-lg font-bold">
-          {{ politician.firstname }} {{ politician.lastname }}
+        <h2 :title="politician.fullName" class="text-lg font-bold truncate">
+          {{ politician.fullName }}
         </h2>
       </nuxt-link>
     </div>

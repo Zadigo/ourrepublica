@@ -3,6 +3,7 @@ import type { GraphQlData } from "./utils"
 export type Person = {
   firstname: string
   lastname: string
+  fullName: string
   dateOfBirth: string
 }
 

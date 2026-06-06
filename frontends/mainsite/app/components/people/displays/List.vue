@@ -1,6 +1,6 @@
 <template>
   <section id="list-people" class="grid grid-cols-12 col-span-12 gap-2">
-    <motion-group :preset="VueUseMotions.PopVisibleOnce" tag="div">
+    <motion-group :preset="VueUseMotions.FadeVisibleOnce" tag="div">
       <article v-for="politician in politicians" :key="politician.id" class="col-span-3">
         <people-card :politician="politician" />
       </article>

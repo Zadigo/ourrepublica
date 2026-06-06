@@ -1,7 +1,7 @@
 <template>
   <section id="group-people" class="col-span-12 gap-2">
     <div v-for="group in Object.keys(groupedValues)" :key="group" class="col-span-12">
-      <div class="p-3 rounded-md bg-slate-100 my-5 font-bold flex items-center gap-2">
+      <div class="p-3 rounded-md bg-slate-100 dark:bg-slate-800 my-5 font-bold flex items-center gap-2">
         <u-badge :label="groupedValues[group]?.length || 0" color="neutral" />
         <span>{{ group }}</span>
       </div>

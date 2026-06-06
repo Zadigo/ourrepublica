@@ -1,6 +1,7 @@
 <template>
   <div id="people" class="max-w-6xl px-5 mx-auto mt-(--navbar-height) py-10">
     <div class="grid grid-cols-12 gap-2">
+      <!-- Filter -->
       <header class="col-span-12">
         <u-card>
           <u-input v-model="searchTerm" placeholder="Search for a politician..." />
@@ -20,8 +21,14 @@
       </header>
 
       <!-- People -->
-      <people-displays-list v-if="selectedDisplay === 'list'" :politicians="sortedValues" />
-      <people-displays-group v-else />
+      <transition
+        mode="out-in"
+        enter-active-class="transition-opacity duration-500"
+        leave-active-class="transition-opacity duration-500"
+      >
+        <people-displays-list v-if="selectedDisplay === 'list'" :politicians="sortedValues" />
+        <people-displays-group v-else />
+      </transition>
     </div>
   </div>
 </template>

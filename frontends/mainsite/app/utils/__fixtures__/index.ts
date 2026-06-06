@@ -6,6 +6,7 @@ export function usePoliticianFixture() {
     id: faker.string.uuid(),
     firstname: faker.person.firstName(),
     lastname: faker.person.lastName(),
+    fullName: faker.person.fullName(),
     description: faker.lorem.paragraph(),
     party: faker.helpers.arrayElement(['RN', 'PS', 'LR', 'LFI', 'EELV', 'MoDem']),
     state: faker.helpers.arrayElement(['Paris', 'Lille', 'Marseille', 'Lyon', 'Toulouse', 'Bordeaux']),

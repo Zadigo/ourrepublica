@@ -13,31 +13,13 @@
       </div>
 
       <!-- Sources -->
-      <u-card class="space-y-4">
-        <template #header>
-          <h2 class="text-xl font-semibold">
-            <u-badge :label="sources.length" color="primary" />
-            Sources
-          </h2>
-        </template>
-
-        <lazy-people-details-sources :source-details="sources" hydrate-on-visible />
-      </u-card>
+      <lazy-people-details-sources hydrate-on-visible />
     </div>
     
     <div class="col-span-6 space-y-2">
-      <u-card class="space-y-4">
-        <h1 class="text-3xl font-bold mb-5">
-          {{ politician?.firstname }} {{ politician?.lastname }}
-        </h1>
+      <people-details-general-information :politician="politician" />
 
-        <div class="flex gap-2">
-          <u-badge :label="politician?.state" color="info" />
-          <u-badge :label="politician?.party" color="info" />
-        </div>
-      </u-card>
-
-      <u-card class="space-y-4">
+      <u-card id="description" class="space-y-4">
         <p>
           {{ politician?.description }}
         </p>
@@ -51,8 +33,8 @@
       </u-card>
 
       <!-- Funds -->
-      <u-card class="space-y-4">
-        <lazy-people-details-mis-used-funds :misUsedFunds="politician?.misUsedFunds || []" hydrate-on-visible />
+      <u-card id="funds" class="space-y-4">
+        <lazy-people-details-mis-used-funds hydrate-on-visible />
       </u-card>
     </div>
   </section>
@@ -62,6 +44,6 @@
 import { VueUseMotions } from '~/types/motion'
 
 const politicians = usePoliticianFixture()
-const politician = computed(() => politicians.value.data.politicians[0])
-const sources = computed(() => politician.value?.misUsedFunds.map(fund => fund.sources).flat() || [])
+const politician = computed(() => politicians.value.data.politicians.at(0))
+const { funds } = useFundsComposable(politician)
 </script>

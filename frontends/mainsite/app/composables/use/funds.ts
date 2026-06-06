@@ -1,19 +1,21 @@
 import type { AccordionItem } from "@nuxt/ui"
-import type { CorruptionCase } from "~/types"
+import type { CorruptionCase, Politician } from "~/types"
 
-const [useFundsComposable, _useFundsStore] = createInjectionState((funds: CorruptionCase[]) => {
-  const search = ref('')
+const [useFundsComposable, _useFundsStore] = createInjectionState((politician: Ref<Politician>) => {
+  const funds = computed(() => politician.value?.misUsedFunds || [])
+  
+  const search = ref<string>('')
 
   const searchedFunds = computed(() => {
     if (isDefined(search) && search.value.trim() !== '') {
-      return funds.filter((fund) => {
+      return funds.value.filter((fund) => {
         return (
           fund.title.toLowerCase().includes(search.value.toLowerCase()) ||
           fund.description.toLowerCase().includes(search.value.toLowerCase())
         )
       })
     } else {
-      return funds
+      return funds.value
     }
   })
 
@@ -31,7 +33,7 @@ const [useFundsComposable, _useFundsStore] = createInjectionState((funds: Corrup
     })
   })
 
-  const _misUsedFunds = computed(() => {
+  const accordionItems = computed(() => {
     return sortedFunds.value.map(fund => ({
       label: `${fund.title} (${fund.amount}€)`,
       icon: 'lucide-alert-triangle',
@@ -40,14 +42,38 @@ const [useFundsComposable, _useFundsStore] = createInjectionState((funds: Corrup
   })
 
   return {
+    funds,
     search,
     sortBy,
-    misUsedFunds: _misUsedFunds
+    sortedFunds,
+    accordionItems
   }
 })
 
 export { useFundsComposable }
 
 export function useFundsStore() {
+  const store = _useFundsStore()
+  if (!store) {
+    throw new Error('useFundsStore must be used within a provider.')
+  }
+  return store
+}
+
+export function useCorruptionCasesStatisticsComposable(corruptionCases: MaybeRef<CorruptionCase[]>) {
+  const _corruptionCases = toRef(corruptionCases)
   
+  const totalAmount = computed(() => {
+    return _corruptionCases.value.map(c => c.amount).reduce((sum, amount) => sum + amount, 0)
+  })
+
+  const totalCases = computed(() => _corruptionCases.value.length)
+
+  const averageAmount = usePrecision(() => totalCases.value > 0 ? totalAmount.value / totalCases.value : 0, 2)
+
+  return {
+    totalAmount,
+    totalCases,
+    averageAmount
+  }
 }
