@@ -1,9 +1,11 @@
 <template>
-  <div>
-    <div class="flex">
-      <u-input v-model="search" />
-      <u-select :items="['title', 'amount', 'date']" class="min-w-25" v-model="sortBy" />
-    </div>
+  <u-card id="funds" class="space-y-4">
+    <template #header >
+      <div class="flex justify-between items-center">
+        <u-input v-model="search" :placeholder="`Search ${accordionItems.length} cases...`" class="w-80" />
+        <u-select :items="['title', 'amount', 'date']" icon="lucide-arrow-up-a-z" class="min-w-25" v-model="sortBy" />
+      </div>
+    </template>
 
     <u-accordion :items="accordionItems">
       <template #default="{ item }">
@@ -12,7 +14,7 @@
         </h1>
       </template>
     </u-accordion>
-  </div>
+  </u-card>
 </template>
 
 <script setup lang="ts">

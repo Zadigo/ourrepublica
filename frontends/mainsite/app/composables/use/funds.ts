@@ -63,17 +63,33 @@ export function useFundsStore() {
 export function useCorruptionCasesStatisticsComposable(corruptionCases: MaybeRef<CorruptionCase[]>) {
   const _corruptionCases = toRef(corruptionCases)
   
-  const totalAmount = computed(() => {
-    return _corruptionCases.value.map(c => c.amount).reduce((sum, amount) => sum + amount, 0)
-  })
-
+  const totalAmount = computed(() => sumFunds(_corruptionCases.value))
   const totalCases = computed(() => _corruptionCases.value.length)
-
   const averageAmount = usePrecision(() => totalCases.value > 0 ? totalAmount.value / totalCases.value : 0, 2)
 
   return {
     totalAmount,
     totalCases,
     averageAmount
+  }
+}
+
+export type AggregatedFundsData = Pick<Politician, 'id' | 'fullName'> & Pick<CorruptionCase, 'amount'>
+
+export function useAggregatedFundsDataComposable(politicians: MaybeRef<Politician[]>) {
+  const _politicians = toRef(politicians)
+  
+  const aggregatedData = computed<AggregatedFundsData[]>(() => {
+    return _politicians.value.map(politician => {
+      return {
+        id: politician.id,
+        fullName: politician.fullName,
+        amount: sumPoliticianFunds(politician)
+      }
+    })
+  })
+
+  return {
+    aggregatedData
   }
 }

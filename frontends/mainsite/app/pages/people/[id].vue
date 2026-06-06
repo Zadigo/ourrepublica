@@ -17,6 +17,7 @@
     </div>
     
     <div class="col-span-6 space-y-2">
+      <!-- Details -->
       <people-details-general-information :politician="politician" />
 
       <u-card id="description" class="space-y-4">
@@ -33,8 +34,11 @@
       </u-card>
 
       <!-- Funds -->
-      <u-card id="funds" class="space-y-4">
-        <lazy-people-details-mis-used-funds hydrate-on-visible />
+      <lazy-people-details-mis-used-funds hydrate-on-visible />
+
+      <!-- Chart -->
+      <u-card>
+        <lazy-base-bar-chart hydrate-on-visible />
       </u-card>
     </div>
   </section>

@@ -1,5 +1,5 @@
 <template>
-  <div id="people" class="max-w-6xl px-5 mx-auto mt-(--navbar-height) py-10">
+  <section id="people" class="max-w-6xl px-5 mx-auto mt-(--navbar-height) py-10">
     <div class="grid grid-cols-12 gap-2">
       <!-- Filter -->
       <header class="col-span-12">
@@ -35,7 +35,7 @@
         <people-displays-group v-else />
       </transition>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">

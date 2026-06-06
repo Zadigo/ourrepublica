@@ -8,6 +8,7 @@
     </template>
     
     <div class="space-y-2">
+      <!-- Sources -->
       <div v-for="(sourceDetail, idx) in sourceDetails" :key="sourceDetail.id" class="group bg-slate-50 dark:bg-slate-800 dark:text-slate-50 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700 p-3 cursor-pointer flex justify-around items-center gap-2 transition-all ease-in-out duration-200">
         <div class="flex items-center gap-3">
           <nuxt-img src="brands/media/parisien.svg" class="max-w-30" />

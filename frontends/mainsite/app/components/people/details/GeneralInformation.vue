@@ -1,7 +1,7 @@
 <template>
   <u-card id="general-info" class="space-y-4">
     <h1 class="text-3xl font-bold">
-      {{ politician?.firstname }} {{ politician?.lastname }}
+      {{ politician?.firstname }} {{ politician?.lastname }} <u-button :to="`/ranking?q=${politician?.id}`" variant="subtle"><icon name="lucide-list-ordered" /></u-button>
     </h1>
 
     <u-popover mode="hover">
