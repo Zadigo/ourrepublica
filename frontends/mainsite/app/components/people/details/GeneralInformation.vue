@@ -5,7 +5,7 @@
     </h1>
 
     <u-popover mode="hover">
-      <h3 class="text-2xl font-semibold mt-2 mb-5 hover:underline hover:underline-offset-4">
+      <h3 class="text-2xl font-semibold mt-2 mb-5 underline underline-offset-4 decoration-dotted">
         {{ totalAmount }}€
       </h3>
 

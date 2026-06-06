@@ -5,18 +5,23 @@
       <header class="col-span-12">
         <u-card>
           <u-input v-model="searchTerm" placeholder="Search for a politician..." />
+          <u-select v-model="sortBy" :items="['firstname', 'lastname']" icon="lucide-arrow-up-a-z" class="w-60" />
 
-          <u-button @click="selectedDisplay = 'list'">
-            List
-          </u-button>
-  
-          <u-button @click="selectedDisplay = 'group'">
-            Group
-          </u-button>
+          <u-separator class="my-4" />
 
-          <u-select v-model="groupBy" :items="groupNames" class="w-20" />
+          <div class="flex justify-between">
+            <div id="display" class="space-x-2">
+              <u-button :variant="selectedDisplay === 'list' ? 'subtle' : 'outline'" @click="selectedDisplay = 'list'">
+                <icon name="lucide-table" />
+              </u-button>
+    
+              <u-button :variant="selectedDisplay === 'group' ? 'subtle' : 'outline'" @click="selectedDisplay = 'group'">
+                <icon name="lucide-group" />
+              </u-button>
 
-          <u-select v-model="sortBy" :items="['firstname', 'lastname']" class="w-20" />
+              <u-select v-if="selectedDisplay === 'group'" v-model="groupBy" :items="groupNames" class="w-60" />
+            </div>
+          </div>
         </u-card>
       </header>
 
