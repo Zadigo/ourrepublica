@@ -16,9 +16,10 @@ export enum DocumentType {
 
 export type DocumentTypeNames = keyof typeof DocumentType
 
-export type SourceAuthor = Person & {
+export type SourceAuthor = Pick<Person, 'firstname' | 'lastname' | 'fullName'> & {
   id: number
   jobTitle: string
+  url: string | undefined
 }
 
 export type SourceDetails = {

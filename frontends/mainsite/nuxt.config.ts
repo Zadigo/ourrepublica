@@ -3,6 +3,7 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
+    '@nuxt/fonts',
     '@vueuse/nuxt',
     '@vercel/analytics',
     '@vercel/speed-insights',
@@ -11,9 +12,9 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxt/scripts',
     '@nuxt/test-utils',
-    '@nuxtjs/google-fonts',
     '@vueuse/motion',
-    '@pinia/nuxt'
+    '@pinia/nuxt',
+    '@nuxtjs/seo',
   ],
 
   devtools: {

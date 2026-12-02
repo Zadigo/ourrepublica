@@ -1,0 +1,6 @@
+{
+    "name": "ourrepublica",
+    "scripts": {
+        "main:dev": "pnpm --filter backend run dev"
+    }
+}

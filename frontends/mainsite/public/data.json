@@ -1,0 +1,39 @@
+[
+    {
+        "id": "alain-ferrand",
+        "firstname": "Alain",
+        "lastname": "Ferrand",
+        "fullName": "Alain Ferrand",
+        "description": "French politician and mayor of Le Barcarès. Subject of multiple judicial investigations involving extortion, illegal conflict of interest, favoritism allegations, and the management of the Barcarès Christmas market.",
+        "party": null,
+        "state": "Le Barcarès",
+        "misUsedFunds": [
+            {
+                "id": 1,
+                "title": "Alleged unlawful collection of contributions from Christmas market vendors",
+                "description": "According to judicial proceedings initiated following a complaint by Anticor, Alain Ferrand is accused of requiring mandatory financial contributions from merchants participating in the 2018-2019 Barcarès Christmas market without authorization from the municipal council. Investigators allege that a total of €73,500 was collected outside any formal legal procedure. He is also accused of awarding two market concessions to a company in which he allegedly held interests, including one concession granted free of charge.",
+                "amount": 73500,
+                "sources": [
+                    {
+                        "id": 1,
+                        "title": "Investigation into illegal conflict of interest and concussion related to the Barcarès Christmas market",
+                        "documentType": "Judicial Proceedings",
+                        "publicationDate": "2024-04-30T00:00:00.000Z",
+                        "authors": [
+                            {
+                                "id": 1,
+                                "firstname": "François",
+                                "lastname": "David",
+                                "fullName": "François David",
+                                "joTitle": "journalist",
+                                "url": "https://www.ici.fr/les-equipes/francois-david"
+                            }
+                        ],
+                        "url": "https://www.ici.fr/infos/faits-divers-justice/le-proces-du-maire-du-barcares-de-nouveau-renvoye-a-juin-2025-5932415"
+                    }
+                ],
+                "date": "2019-01-31T00:00:00.000Z"
+            }
+        ]
+    }
+]
